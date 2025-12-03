@@ -32,3 +32,7 @@ You can configure Jester through your VS Code settings:
 ## License
 
 MIT License
+
+## Support
+
+Support me on Twitter: [@pawankalyandev](https://twitter.com/pawankalyandev)
