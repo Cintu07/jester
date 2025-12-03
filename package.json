@@ -1,0 +1,133 @@
+{
+  "name": "jester",
+  "displayName": "Jester",
+  "description": "VS Code extension that provides persona-based commentary on debugging errors.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/jester"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers",
+    "Visualization"
+  ],
+  "keywords": [
+    "debug",
+    "humor",
+    "npc",
+    "comedy",
+    "errors",
+    "entertainment",
+    "jester"
+  ],
+  "activationEvents": [
+    "onDebug",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jester.toggle",
+        "title": "Jester: Toggle On/Off",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "jester.changePersona",
+        "title": "Jester: Change NPC Persona",
+        "icon": "$(person)"
+      },
+      {
+        "command": "jester.viewStats",
+        "title": "Jester: View Usage Statistics"
+      },
+      {
+        "command": "jester.togglePracticeMode",
+        "title": "Jester: Toggle Practice Mode (No NPC)"
+      },
+      {
+        "command": "jester.showEducationTip",
+        "title": "Jester: Show Educational Reminder"
+      }
+    ],
+    "configuration": {
+      "title": "Jester",
+      "properties": {
+        "jester.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable NPC commentary"
+        },
+        "jester.persona": {
+          "type": "string",
+          "enum": ["gremlin", "mentor", "robot"],
+          "default": "mentor",
+          "description": "Choose your debugging companion"
+        },
+        "jester.roastLevel": {
+          "type": "number",
+          "enum": [0, 1, 2, 3],
+          "default": 1,
+          "markdownDescription": "**Roast intensity:**\n- `0`: Polite and professional\n- `1`: Light humor (default)\n- `2`: Spicy commentary\n- `3`: Maximum roast 🔥"
+        },
+        "jester.showOriginalLog": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "⚠️ **CRITICAL**: Always show original error (highly recommended: true)\n\nDisabling this hides technical details - NOT recommended for learning!"
+        },
+        "jester.showHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show debugging hints after commentary"
+        },
+        "jester.practiceMode": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "🎓 **Practice Mode**: Disables NPC for 30 minutes to practice reading raw errors.\n\nRecommended: Toggle this ON occasionally to keep your skills sharp!"
+        },
+        "jester.showEducationReminders": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show periodic reminders to practice reading raw errors (recommended for learners)"
+        },
+        "jester.trackUsageStats": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track usage statistics locally (never sent to servers)"
+        },
+        "jester.experienceLevel": {
+          "type": "string",
+          "enum": ["junior", "mid", "senior"],
+          "default": "mid",
+          "markdownDescription": "Your experience level (affects reminder frequency):\n- **junior**: More frequent educational reminders\n- **mid**: Occasional reminders\n- **senior**: Minimal reminders"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
